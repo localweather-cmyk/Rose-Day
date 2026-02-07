@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Day Surprise for My Love 🌹</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-pink: #ff4d6d;
+            --bg-gradient: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            height: 100%; width: 100%;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Scene Management */
+        .scene { display: none; text-align: center; z-index: 10; width: 90%; max-width: 450px; }
+        .active { display: block; animation: fadeIn 0.8s ease-in-out; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Gift Box */
+        .gift-box { font-size: 100px; cursor: pointer; animation: float 3s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        /* Glassmorphism Card */
+        .card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .flower-pic {
+            width: 100%; height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 4px solid white;
+            margin-bottom: 20px;
+        }
+
+        .shayari {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #701036;
+            margin: 15px 0;
+            line-height: 1.4;
+        }
+
+        .next-btn {
+            background: var(--rose-pink);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .hint { color: #d81b60; font-weight: 600; margin-top: 20px; font-size: 1.1rem; }
+
+        /* Falling Roses */
+        .rose-petal { position: absolute; top: -10%; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="scene0" class="scene active">
+        <div class="gift-box" onclick="nextScene(1)">🎁</div>
+        <p class="hint">Ek gulab meri Gulaboo ke liye toh banta hai.... 🌹</p>
+    </div>
+
+    <div id="scene1" class="scene">
+        <div class="card">
+            <img src="image(1)JPEG.jpg" class="flower-pic">
+            <p class="shayari">"Phoolon ki mehak bhi feeki lagti hai,<br>Jab tu mere paas baith kar hasti hai."</p>
+            <p style="color: #701036; font-weight: bold;">ek gulab aur le lo...</p>
+            <button class="next-btn" onclick="nextScene(2)">Next Rose 🌹</button>
+        </div>
+    </div>
+
+    <div id="scene2" class="scene">
+        <div class="card">
+            <img src="image(2)JPEG.jpg" class="flower-pic">
+            <p class="shayari">"Teri aankhon mein woh kashish hai zalim,<br>Ki har gulab tujhe dekh kar jhuk jata hai."</p>
+            <p style="color: #701036; font-weight: bold;">ek aur gulab hai ye bhi le lo cutieeyy...</p>
+            <button class="next-btn" onclick="nextScene(3)">Click for more ✨</button>
+        </div>
+    </div>
+
+    <div id="scene3" class="scene">
+        <div class="card">
+            <img src="image(3)JPEG.jpg" class="flower-pic">
+            <p class="shayari">"Log kehte hain khoobsurat hai gulab,<br>Maine shaayad unhe tera chehra nahi dikhaya."</p>
+            <button class="next-btn" onclick="nextScene(4)">Chalo ek aur... 🌹</button>
+        </div>
+    </div>
+
+    <div id="scene4" class="scene">
+        <div class="card">
+            <img src="image(4)JPEG.jpg" class="flower-pic">
+            <p class="shayari">"Suna hai phoolon se sukoon milta hai,<br>Mujhe toh sirf tere deedaar se milta hai."</p>
+            <button class="next-btn" onclick="nextScene(5)">Last one baby... ❤️</button>
+        </div>
+    </div>
+
+    <div id="scene5" class="scene">
+        <div class="card">
+            <img src="image(5)JPEG.jpg" class="flower-pic">
+            <p class="shayari" style="font-size: 1.1rem;">
+                "Gulab dena bhool jata toh meri gulaboo murjha jati.... 🥹 <br>
+                Khair tumhe kya jaroorat gulab ki, <br>
+                tum khud ek mehekati phoolon ki kaasht ho jaani....<br>
+                <b>Love youu so much ❤️</b>"
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function nextScene(index) {
+            // Hide all scenes
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            // Show the next one
+            document.getElementById('scene' + index).classList.add('active');
+            
+            // Start rose rain on first click
+            if(index === 1) setInterval(createRose, 400);
+        }
+
+        function createRose() {
+            const rose = document.createElement('div');
+            rose.classList.add('rose-petal');
+            rose.innerHTML = '🌹';
+            rose.style.left = Math.random() * 100 + 'vw';
+            rose.style.animationDuration = Math.random() * 3 + 3 + 's';
+            rose.style.fontSize = Math.random() * 20 + 15 + 'px';
+            document.body.appendChild(rose);
+            setTimeout(() => { rose.remove(); }, 6000);
+        }
+    </script>
+</body>
+</html>
